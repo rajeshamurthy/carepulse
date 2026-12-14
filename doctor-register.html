@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Admin Registration - Carepulse Technologies</title>
+    <meta name="description" content="Create your Carepulse Technologies admin account. First-time setup for clinic administrators.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --primary-light: #f8fafc;
+            --accent: #0d9488;
+            --accent-hover: #0f766e;
+            --accent-light: #f0fdfa;
+            --blue: #2563eb;
+            --blue-light: #eff6ff;
+            --amber: #f59e0b;
+            --amber-light: #fffbeb;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --danger: #ef4444;
+            --danger-light: #fef2f2;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --surface: #ffffff;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.1);
+            --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 50%, #fafafa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(2rem + var(--safe-top)) calc(1.5rem + var(--safe-right)) calc(2rem + var(--safe-bottom)) calc(1.5rem + var(--safe-left));
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(13, 148, 136, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; color: var(--text-primary); }
+
+        a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: var(--accent-hover); }
+
+        .register-container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .register-header { text-align: center; margin-bottom: 2.5rem; }
+        .register-logo { width: 56px; height: 56px; border-radius: 14px; margin: 0 auto 1.5rem; box-shadow: 0 4px 16px rgba(13, 148, 136, 0.2); border: 1px solid var(--border); background: var(--surface); padding: 8px; }
+        .register-header h2 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+        .register-header p { color: var(--text-secondary); font-size: 1rem; margin: 0; }
+
+        .status-message { padding: 1rem; border-radius: var(--radius-md); font-size: 0.875rem; margin-bottom: 1.5rem; display: none; }
+        .status-message.info { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; display: block; }
+        .status-message.success { background: var(--success-light); color: var(--success); border: 1px solid #a7f3d0; display: block; }
+        .status-message.error { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; display: block; animation: shake 0.4s ease; }
+
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        .register-form { display: none; }
+        .register-form.visible { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; margin-bottom: 0.625rem; font-weight: 500; font-size: 0.875rem; color: var(--text-secondary); }
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1.125rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-family: var(--font-body);
+            background: var(--surface);
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+        .form-input::placeholder { color: var(--text-muted); }
+        .form-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+        .form-input.error { border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-light); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-family: var(--font-body);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); width: 100%; }
+        .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+        .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+        .btn-secondary { background: var(--surface); color: var(--text-primary); border-color: var(--border); width: 100%; }
+        .btn-secondary:hover { background: var(--primary-light); border-color: var(--border-strong); }
+
+        .register-footer { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+        .register-footer p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .register-footer a { font-weight: 500; }
+
+        @media (max-width: 480px) {
+            body { padding: calc(1.5rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(1.5rem + var(--safe-bottom)) calc(1rem + var(--safe-left)); }
+            .register-container { padding: 2rem 1.5rem; }
+            .register-header h2 { font-size: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <img src="./logo-transparent.png" alt="Carepulse Technologies logo" class="register-logo" width="56" height="56">
+            <h2>Admin Registration</h2>
+            <p>First-time setup for your Carepulse account</p>
+        </div>
+
+        <div id="statusMsg" class="status-message info">Checking setup status...</div>
+        <div id="successMsg" class="status-message success"></div>
+        <div id="errorMsg" class="status-message error"></div>
+
+        <form id="adminRegisterForm" class="register-form" novalidate>
+            <div class="form-group">
+                <label class="form-label" for="adminName">Full Name</label>
+                <input type="text" id="adminName" name="adminName" class="form-input" placeholder="Clinic Administrator" required autocomplete="name">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="adminEmail">Email Address</label>
+                <input type="email" id="adminEmail" name="adminEmail" class="form-input" placeholder="admin@clinic.com" required autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" name="adminPassword" class="form-input" placeholder="Min. 8 characters" required autocomplete="new-password" minlength="8">
+            </div>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Create Admin Account</button>
+        </form>
+
+        <div class="register-footer">
+            <p>Already have an account?</p>
+            <a href="./login.html" class="btn btn-secondary">Back to Sign In</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { authService } from "../../backend/services/auth.js";
+        import { db, firebaseConfig } from "../../backend/services/db.js";
+        import { setDoc, doc, getDoc, writeBatch, getFirestore } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const statusMsg = document.getElementById('statusMsg');
+        const successMsg = document.getElementById('successMsg');
+        const errorMsg = document.getElementById('errorMsg');
+        const form = document.getElementById('adminRegisterForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        const secondaryApp = initializeApp(firebaseConfig, "SecondaryAppAdminRegister");
+        const secondaryAuth = getAuth(secondaryApp);
+        const secondaryDb = getFirestore(secondaryApp);
+
+        const setStatus = (text, type = 'info') => {
+            statusMsg.textContent = text;
+            statusMsg.className = 'status-message ' + type;
+        };
+
+        const showForm = () => {
+            form.classList.add('visible');
+            statusMsg.style.display = 'none';
+        };
+
+        const hideForm = () => {
+            form.classList.remove('visible');
+        };
+
+        const checkAdminExists = async () => {
+            try {
+                const cfgSnap = await getDoc(doc(db, "clinic_meta", "config"));
+                if (cfgSnap.exists()) {
+                    return cfgSnap.data().hasAdmin === true;
+                }
+                return false;
+            } catch (err) {
+                console.error("Admin check failed:", err);
+                return false;
+            }
+        };
+
+        const init = async () => {
+            const hasAdmin = await checkAdminExists();
+            if (hasAdmin) {
+                setStatus('An admin account already exists. Please sign in instead.', 'error');
+                hideForm();
+            } else {
+                setStatus('No admin found. Please create the first admin account.');
+                showForm();
+            }
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            errorMsg.textContent = '';
+
+            // Clear previous error states
+            form.querySelectorAll('.form-input').forEach(input => input.classList.remove('error'));
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating...';
+
+            const name = document.getElementById('adminName').value.trim();
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            // Client-side validation
+            let hasError = false;
+            if (!name) {
+                document.getElementById('adminName').classList.add('error');
+                hasError = true;
+            }
+            if (!email || !email.includes('@')) {
+                document.getElementById('adminEmail').classList.add('error');
+                hasError = true;
+            }
+            if (password.length < 8) {
+                document.getElementById('adminPassword').classList.add('error');
+                hasError = true;
+            }
+
+            if (hasError) {
+                errorMsg.textContent = 'Please fill in all fields correctly.';
+                errorMsg.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Admin Account';
+                return;
+            }
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+                const uid = userCredential.user.uid;
+
+                const batch = writeBatch(secondaryDb);
+                batch.set(doc(secondaryDb, "clinic_users", uid), {
+                    name,
+                    email,
+                    role: "admin",
+                    active: true,
+                    createdAt: new Date().toISOString()
+                });
+                batch.set(doc(secondaryDb, "clinic_meta", "config"), {
+                    hasAdmin: true,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                await batch.commit();
+                await signOut(secondaryAuth);
+
+                localStorage.setItem("clinic_user_role", "admin");
+                localStorage.setItem("clinic_user_name", name);
+
+                successMsg.textContent = 'Admin account created successfully. Redirecting to dashboard...';
+                successMsg.style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = './admin-dashboard.html';
+                }, 1500);
+            } catch (error) {
+                console.error("Admin Creation Error:", error);
+                let errorMessage = "Error: " + error.message;
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'This email is already registered. Please sign in instead.';
+                    document.getElementById('adminEmail').classList.add('error');
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'Password should be at least 8 characters.';
+                    document.getElementById('adminPassword').classList.add('error');
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'Please enter a valid email address.';
+                    document.getElementById('adminEmail').classList.add('error');
+                }
+                errorMsg.textContent = errorMessage;
+                errorMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Admin Account';
+            }
+        });
+
+        // Check if user is already logged in
+        onAuthStateChanged(auth, (user) => {
+            const role = localStorage.getItem("clinic_user_role");
+            if (user && role) {
+                const dashboardMap = {
+                    'doctor': './doctor-dashboard.html',
+                    'nurse': './nurse-dashboard.html',
+                    'pharmacist': './pharmacist-dashboard.html',
+                    'admin': './admin-dashboard.html'
+                };
+                window.location.href = dashboardMap[role] || './login.html';
+                return;
+            }
+        });
+
+        init();
+    </script>
+</body>
+</html>

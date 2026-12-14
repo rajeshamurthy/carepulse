@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronic Medical Records | Carepulse Technologies</title>
+    <meta name="description" content="Comprehensive Electronic Medical Records (EMR) system by Carepulse Technologies. Specialty-specific templates, clinical notes, vitals tracking, and secure patient data management.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+            --primary: #0f172a;
+            --primary-hover: #1e293b;
+            --primary-light: #f8fafc;
+            --accent: #0d9488;
+            --accent-hover: #0f766e;
+            --accent-light: #f0fdfa;
+            --blue: #2563eb;
+            --blue-light: #eff6ff;
+            --amber: #f59e0b;
+            --amber-light: #fffbeb;
+            --success: #10b981;
+            --success-light: #ecfdf5;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --surface: #ffffff;
+            --surface-elevated: #ffffff;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.1);
+            --shadow-xl: 0 20px 40px rgba(15, 23, 42, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --container: 1200px;
+            --container-narrow: 800px;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            background: var(--surface);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.15; color: var(--text-primary); }
+        h1 { font-size: clamp(2.75rem, 5vw, 4rem); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); letter-spacing: -0.015em; }
+        h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.01em; }
+
+        p { color: var(--text-secondary); font-size: 1rem; line-height: 1.7; }
+        a { color: var(--accent); text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: var(--accent-hover); }
+
+        .container { width: min(var(--container), calc(100% - 3rem)); margin: 0 auto; }
+        .container-narrow { width: min(var(--container-narrow), calc(100% - 3rem)); margin: 0 auto; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            font-family: var(--font-body);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+        .btn-secondary { background: var(--surface); color: var(--text-primary); border-color: var(--border); }
+        .btn-secondary:hover { background: var(--primary-light); border-color: var(--border-strong); color: var(--text-primary); }
+
+        .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13, 148, 136, 0.25); }
+
+        .btn-outline-accent { background: transparent; color: var(--accent); border-color: var(--accent); }
+        .btn-outline-accent:hover { background: var(--accent-light); color: var(--accent-hover); }
+
+        .btn-lg { padding: 1rem 2rem; font-size: 1rem; }
+        .btn-sm { padding: 0.625rem 1.25rem; font-size: 0.875rem; }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: calc(0.75rem + var(--safe-top)) 0 var(--safe-top);
+        }
+
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 76px; }
+        .nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text-primary); flex-shrink: 0; }
+        .nav-brand img { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; }
+        .nav-inner .nav-brand img { width: 140px; height: auto; max-height: 60px; border-radius: 0; }
+        .footer-brand .nav-brand img { width: 130px; height: auto; max-height: 60px; border-radius: 0; }
+        .nav-brand span { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.01em; }
+
+        .nav-menu { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+        .nav-menu a { font-size: 0.875rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s ease; }
+        .nav-menu a:hover, .nav-menu a[aria-current="page"] { color: var(--text-primary); }
+
+        .nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+        .nav-mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
+
+        /* Section Base */
+        .section { padding: 6rem 0; }
+        .section-alt { background: var(--primary-light); }
+        .section-header { text-align: center; max-width: var(--container-narrow); margin: 0 auto 4rem; }
+        .section-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--accent-light); border: 1px solid rgba(13, 148, 136, 0.2); border-radius: 999px; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .section-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+        .section-header h2 { margin-bottom: 1rem; }
+        .section-header p { font-size: 1.125rem; color: var(--text-secondary); max-width: 55ch; margin: 0 auto; }
+
+        /* Hero */
+        .page-hero { padding: calc(8rem + var(--safe-top)) 0 4rem; background: linear-gradient(180deg, #fafafa 0%, var(--surface) 100%); }
+        .page-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+        .page-hero .hero-badge { margin-bottom: 1.5rem; }
+        .page-hero h1 { margin-bottom: 1.25rem; }
+        .page-hero h1 .highlight { color: var(--accent); }
+        .page-hero .hero-subtitle { max-width: 55ch; margin-bottom: 2rem; }
+        .page-hero .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+        .page-hero-visual { position: relative; }
+        .page-hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); overflow: hidden; }
+        .page-hero-card-header { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; background: var(--primary-light); border-bottom: 1px solid var(--border); }
+        .page-hero-card-dots { display: flex; gap: 0.5rem; }
+        .page-hero-card-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong); }
+        .page-hero-card-dots span:first-child { background: #ef4444; }
+        .page-hero-card-dots span:nth-child(2) { background: var(--amber); }
+        .page-hero-card-dots span:last-child { background: var(--success); }
+        .page-hero-card-title { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .page-hero-card-content { padding: 1.5rem; }
+        .page-hero-card-row { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .page-hero-card-row:last-child { border-bottom: none; }
+        .page-hero-card-icon { width: 44px; height: 44px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.125rem; color: #fff; flex-shrink: 0; }
+        .page-hero-card-icon.teal { background: var(--accent); }
+        .page-hero-card-icon.blue { background: var(--blue); }
+        .page-hero-card-icon.amber { background: var(--amber); }
+        .page-hero-card-icon.purple { background: #8b5cf6; }
+        .page-hero-card-info { flex: 1; min-width: 0; }
+        .page-hero-card-info h4 { font-size: 1rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.125rem; }
+        .page-hero-card-info p { font-size: 0.8125rem; color: var(--text-muted); margin: 0; }
+        .page-hero-card-status { font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.625rem; border-radius: 999px; background: var(--success-light); color: var(--success); }
+
+        /* Capabilities Grid */
+        .capabilities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .capability-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; transition: all 0.3s ease; }
+        .capability-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .capability-icon { width: 56px; height: 56px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem; }
+        .capability-icon.teal { background: var(--accent-light); color: var(--accent); }
+        .capability-icon.blue { background: var(--blue-light); color: var(--blue); }
+        .capability-icon.amber { background: var(--amber-light); color: var(--amber); }
+        .capability-icon.purple { background: #f5f3ff; color: #8b5cf6; }
+        .capability-icon.red { background: #fef2f2; color: #ef4444; }
+        .capability-icon.indigo { background: #eef2ff; color: #4f46e5; }
+        .capability-card h3 { font-size: 1.1875rem; margin-bottom: 0.75rem; }
+        .capability-card p { font-size: 0.9375rem; color: var(--text-secondary); margin: 0 0 1rem; line-height: 1.7; }
+        .capability-card ul { list-style: none; display: grid; gap: 0.5rem; }
+        .capability-card li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--text-secondary); }
+        .capability-card li::before { content: '✓'; color: var(--success); font-weight: 700; font-size: 0.875rem; }
+
+        /* Split Section */
+        .split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .info-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2.5rem; }
+        .info-panel .section-badge { margin-bottom: 1rem; }
+        .info-panel h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .info-panel p { margin: 0 0 1.5rem; }
+        .check-list { list-style: none; display: grid; gap: 0.875rem; }
+        .check-list li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6; }
+        .check-list li::before { content: '✓'; flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--success-light); color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; margin-top: 0.125rem; }
+
+        /* Testimonial */
+        .testimonial-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+        .testimonial-content { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+        .testimonial-left { padding: 3rem; background: var(--primary-light); border-right: 1px solid var(--border); }
+        .testimonial-left .section-badge { margin-bottom: 1rem; }
+        .testimonial-left h3 { font-size: 1.75rem; margin-bottom: 0; }
+        .testimonial-right { padding: 3rem; background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); color: #fff; display: flex; flex-direction: column; justify-content: center; }
+        .testimonial-right blockquote { font-size: 1.25rem; line-height: 1.6; font-weight: 500; margin-bottom: 1.5rem; font-style: italic; }
+        .testimonial-right cite { font-size: 0.875rem; opacity: 0.8; font-style: normal; }
+        .testimonial-right cite strong { display: block; font-size: 1rem; opacity: 1; margin-bottom: 0.25rem; }
+
+        /* Benefits Grid */
+        .benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .benefit-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; border-left: 4px solid var(--accent); transition: all 0.3s ease; }
+        .benefit-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+        .benefit-card h4 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+        .benefit-card p { font-size: 0.9375rem; margin: 0; }
+
+        /* CTA Section */
+        .cta-section { background: var(--primary); color: #fff; position: relative; overflow: hidden; padding: 5rem 0; }
+        .cta-section::before { content: ''; position: absolute; top: -100px; right: -100px; width: 300px; height: 300px; background: radial-gradient(circle, rgba(13, 148, 136, 0.15) 0%, transparent 70%); }
+        .cta-inner { text-align: center; max-width: var(--container-narrow); margin: 0 auto; position: relative; z-index: 1; }
+        .cta-inner .section-badge { background: rgba(13, 148, 136, 0.2); border-color: rgba(13, 148, 136, 0.3); color: var(--accent); margin-bottom: 1rem; }
+        .cta-inner .section-badge::before { background: var(--accent); }
+        .cta-inner h2 { color: #fff; margin-bottom: 1rem; }
+        .cta-inner p { color: rgba(255,255,255,0.7); font-size: 1.125rem; margin-bottom: 2rem; }
+        .cta-inner .btn-primary { background: #fff; color: var(--primary); border-color: #fff; }
+        .cta-inner .btn-primary:hover { background: var(--primary-light); color: var(--primary); }
+        .cta-inner .btn-secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,0.3); }
+        .cta-inner .btn-secondary:hover { background: rgba(255,255,255,0.1); border-color: #fff; }
+
+        /* Footer */
+        .footer { background: var(--primary); color: #fff; padding: 3rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 3rem; margin-bottom: 2rem; }
+        .footer-brand { max-width: 300px; }
+        .footer-brand .nav-brand { margin-bottom: 1rem; }
+        .footer-brand p { color: rgba(255,255,255,0.6); font-size: 0.9375rem; line-height: 1.7; margin: 0; }
+        .footer-column h4 { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.5); margin-bottom: 1.25rem; }
+        .footer-column ul { list-style: none; display: grid; gap: 0.75rem; }
+        .footer-column a { color: rgba(255,255,255,0.7); font-size: 0.9375rem; transition: color 0.2s ease; }
+        .footer-column a:hover { color: #fff; }
+        .footer-bottom { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.875rem; color: rgba(255,255,255,0.4); }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .page-hero-grid { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+            .page-hero .hero-actions { justify-content: center; }
+            .capabilities-grid { grid-template-columns: repeat(2, 1fr); }
+            .split { grid-template-columns: 1fr; }
+            .testimonial-content { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-inner .nav-brand img { width: 145px; max-height: 54px; }
+            .nav-menu { position: fixed; top: 60px; left: 0; right: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 1.5rem; flex-direction: column; gap: 1rem; display: none; box-shadow: var(--shadow-lg); }
+            .nav-menu.open { display: flex; }
+            .nav-mobile-toggle { display: flex; }
+            .nav-actions .btn-secondary { display: none; }
+            .page-hero { padding: calc(7rem + var(--safe-top)) 0 3rem; }
+            .capabilities-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+            .footer-brand { max-width: none; }
+            .section { padding: 4rem 0; }
+        }
+
+        @media (max-width: 480px) {
+            .page-hero { padding: calc(6rem + var(--safe-top)) 0 2rem; }
+            .page-hero h1 { font-size: 2.25rem; }
+            .page-hero .hero-subtitle { font-size: 1rem; }
+            .page-hero .hero-actions .btn { width: 100%; }
+            .container { width: min(var(--container), calc(100% - 1.5rem)); }
+            .info-panel, .testimonial-left, .testimonial-right { padding: 1.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="container nav-inner">
+            <a class="nav-brand" href="./index.html" aria-label="Carepulse Technologies home">
+                <img src="./logo-transparent.png" alt="Carepulse Technologies logo" width="38" height="38">
+                <span>Carepulse Technologies</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="./index.html#features">Features</a></li>
+                <li><a href="./index.html#platform">Platform</a></li>
+                <li><a href="./index.html#testimonials">Testimonials</a></li>
+                <li><a href="./pricing.html">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a class="btn btn-secondary btn-sm" href="./appointment.html">Book Demo</a>
+                <a class="btn btn-primary btn-sm" href="./login.html">Sign In</a>
+                <button class="nav-mobile-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Page Hero -->
+        <section class="page-hero" aria-labelledby="page-hero-title">
+            <div class="container page-hero-grid">
+                <div>
+                    <span class="hero-badge">Electronic Medical Records</span>
+                    <h1 id="page-hero-title">Comprehensive <span class="highlight">EMR</span> for modern healthcare</h1>
+                    <p class="hero-subtitle">Specialty-specific templates, intelligent clinical notes, vitals tracking, and secure patient records—all in one HIPAA-compliant platform.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary btn-lg" href="./login.html">Try EMR Free</a>
+                        <a class="btn btn-secondary btn-lg" href="./appointment.html">Book a Demo</a>
+                    </div>
+                </div>
+                <div class="page-hero-visual">
+                    <div class="page-hero-card" role="img" aria-label="Carepulse EMR interface showing patient record, clinical notes, and vitals">
+                        <div class="page-hero-card-header">
+                            <div class="page-hero-card-dots"><span></span><span></span><span></span></div>
+                            <span class="page-hero-card-title">EMR • Patient Record</span>
+                        </div>
+                        <div class="page-hero-card-content">
+                            <div class="page-hero-card-row">
+                                <div class="page-hero-card-icon teal">👤</div>
+                                <div class="page-hero-card-info">
+                                    <h4>Patient Demographics</h4>
+                                    <p>Complete profile with insurance, allergies, emergency contacts</p>
+                                </div>
+                                <span class="page-hero-card-status">Complete</span>
+                            </div>
+                            <div class="page-hero-card-row">
+                                <div class="page-hero-card-icon blue">📝</div>
+                                <div class="page-hero-card-info">
+                                    <h4>Clinical Notes (SOAP)</h4>
+                                    <p>Specialty templates with smart phrases & voice dictation</p>
+                                </div>
+                                <span class="page-hero-card-status" style="background: var(--blue-light); color: var(--blue);">Active</span>
+                            </div>
+                            <div class="page-hero-card-row">
+                                <div class="page-hero-card-icon amber">📊</div>
+                                <div class="page-hero-card-info">
+                                    <h4>Vitals & Measurements</h4>
+                                    <p>BP, HR, Temp, SpO2, BMI — trended & graphed automatically</p>
+                                </div>
+                                <span class="page-hero-card-status" style="background: var(--amber-light); color: var(--amber);">Trending</span>
+                            </div>
+                            <div class="page-hero-card-row">
+                                <div class="page-hero-card-icon purple">💊</div>
+                                <div class="page-hero-card-info">
+                                    <h4>Medications & Allergies</h4>
+                                    <p>Interaction checking, refill tracking, e-prescribe ready</p>
+                                </div>
+                                <span class="page-hero-card-status">Protected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Capabilities -->
+        <section class="section section-alt" aria-labelledby="capabilities-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-badge">Capabilities</span>
+                    <h2 id="capabilities-title">Everything you need for better consultations</h2>
+                    <p>Capture the complete patient story in a consistent, searchable record built around how clinicians actually work.</p>
+                </header>
+                <div class="capabilities-grid">
+                    <article class="capability-card">
+                        <div class="capability-icon teal">📋</div>
+                        <h3>Clinical Notes & Templates</h3>
+                        <p>SOAP, DAP, and specialty-specific templates with smart phrases, macros, and voice-to-text. Customize or build your own.</p>
+                        <ul>
+                            <li>20+ specialty templates included</li>
+                            <li>Smart phrases & autocomplete</li>
+                            <li>Voice dictation support</li>
+                            <li>Template versioning & sharing</li>
+                        </ul>
+                    </article>
+                    <article class="capability-card">
+                        <div class="capability-icon blue">📊</div>
+                        <h3>Vitals & Flowsheets</h3>
+                        <p>Automatic vitals capture from connected devices. Custom flowsheets for chronic disease management. Trending graphs built-in.</p>
+                        <ul>
+                            <li>Device integration (Bluetooth/USB)</li>
+                            <li>Custom flowsheet builder</li>
+                            <li>Automatic trend visualization</li>
+                            <li>Abnormal value alerts</li>
+                        </ul>
+                    </article>
+                    <article class="capability-card">
+                        <div class="capability-icon amber">💊</div>
+                        <h3>e-Prescribing & Medications</h3>
+                        <p>Real-time drug interaction checking, formulary lookup, prior auth automation, and electronic prescribing to any pharmacy.</p>
+                        <ul>
+                            <li>Drug-drug & drug-allergy alerts</li>
+                            <li>Insurance formulary checking</li>
+                            <li>Controlled substance e-Rx (EPCS)</li>
+                            <li>Medication reconciliation</li>
+                        </ul>
+                    </article>
+                    <article class="capability-card">
+                        <div class="capability-icon purple">📄</div>
+                        <h3>Document Management</h3>
+                        <p>Scan, upload, fax, and organize all patient documents. OCR search, version control, and secure sharing with patients/providers.</p>
+                        <ul>
+                            <li>Drag-and-drop upload</li>
+                            <li>OCR full-text search</li>
+                            <li>Fax integration (inbound/outbound)</li>
+                            <li>Patient portal document sharing</li>
+                        </ul>
+                    </article>
+                    <article class="capability-card">
+                        <div class="capability-icon red">🔬</div>
+                        <h3>Orders & Results</h3>
+                        <p>Lab, imaging, and referral orders with electronic results delivery. Bidirectional HL7/FHIR interfaces with major labs.</p>
+                        <ul>
+                            <li>Lab & imaging order entry</li>
+                            <li>Electronic results routing</li>
+                            <li>Abnormal result flags & alerts</li>
+                            <li>HL7/FHIR lab interfaces</li>
+                        </ul>
+                    </article>
+                    <article class="capability-card">
+                        <div class="capability-icon indigo">🔒</div>
+                        <h3>Security & Compliance</h3>
+                        <p>Built-in HIPAA, SOC 2 Type II, GDPR compliance. Role-based access, audit trails, encryption, and automated backup.</p>
+                        <ul>
+                            <li>AES-256 encryption at rest</li>
+                            <li>Granular role-based permissions</li>
+                            <li>Comprehensive audit logging</li>
+                            <li>Automated backup & disaster recovery</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Split Section -->
+        <section class="section" aria-labelledby="security-title">
+            <div class="container">
+                <div class="split">
+                    <div class="info-panel">
+                        <span class="section-badge">Security</span>
+                        <h3 id="security-title">Enterprise-grade security & compliance</h3>
+                        <p>Patient data protection isn't a feature—it's our foundation. Every layer of Carepulse is built with security first.</p>
+                        <ul class="check-list">
+                            <li>SOC 2 Type II certified with annual audits</li>
+                            <li>HIPAA Business Associate Agreement (BAA) included</li>
+                            <li>AES-256 encryption at rest, TLS 1.3 in transit</li>
+                            <li>Role-based access control with granular permissions</li>
+                            <li>Comprehensive audit trails on every record action</li>
+                            <li>Automated daily backups with 99.99% durability</li>
+                            <li>Penetration testing & vulnerability scanning</li>
+                            <li>Data residency options (US, EU, India)</li>
+                        </ul>
+                    </div>
+                    <div class="info-panel">
+                        <span class="section-badge">Interoperability</span>
+                        <h3 id="interop-title">Connected healthcare ecosystem</h3>
+                        <p>Carepulse plays well with others. Native integrations and open APIs mean your data flows where it needs to go.</p>
+                        <ul class="check-list">
+                            <li>HL7 FHIR R4 certified APIs</li>
+                            <li>Bidirectional lab interfaces (Quest, LabCorp, local)</li>
+                            <li>Imaging integration (PACS, DICOM viewers)</li>
+                            <li>EHR connectors (Epic, Cerner, athenahealth)</li>
+                            <li>Pharmacy network (Surescripts, NCPDP)</li>
+                            <li>Patient portal with FHIR patient access</li>
+                            <li>Custom webhook & API integrations</li>
+                            <li>Zapier/Make for no-code workflows</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial -->
+        <section class="section section-alt" aria-labelledby="testimonial-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-badge">Customer Stories</span>
+                    <h2 id="testimonial-title">Trusted by clinicians everywhere</h2>
+                    <p>See how Carepulse EMR transforms daily practice for healthcare providers.</p>
+                </header>
+                <div class="testimonial-panel">
+                    <div class="testimonial-content">
+                        <div class="testimonial-left">
+                            <span class="section-badge">Dr. Meera Krishnan</span>
+                            <h3>"The specialty templates alone save me 90 minutes a day. I finish notes before the patient leaves the room."</h3>
+                        </div>
+                        <div class="testimonial-right">
+                            <blockquote>"We switched from a legacy EHR to Carepulse six months ago. The difference is night and day—intuitive workflows, zero downtime, and the support team actually understands clinical workflows. Our patient satisfaction scores jumped 22 points."</blockquote>
+                            <cite><strong>Dr. Meera Krishnan, MD</strong> Chief Medical Officer, Apollo Clinics Network</cite>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="section" aria-labelledby="benefits-title">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-badge">Impact</span>
+                    <h2 id="benefits-title">Measurable results for your practice</h2>
+                    <p>Carepulse EMR delivers tangible improvements across clinical, operational, and financial metrics.</p>
+                </header>
+                <div class="benefits-grid">
+                    <article class="benefit-card">
+                        <h4>40% faster documentation</h4>
+                        <p>Smart templates, voice dictation, and autocomplete reduce charting time so you can focus on patients.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h4>30% fewer no-shows</h4>
+                        <p>Automated reminders, self-scheduling, and waitlist management keep your schedule full and patients engaged.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h4>99.9% uptime SLA</h4>
+                        <p>Enterprise-grade infrastructure with multi-AZ deployment, automated failover, and 24/7 monitoring.</p>
+                    </article>
+                    <article class="benefit-card">
+                        <h4>50% reduction in claim denials</h4>
+                        <p>Integrated coding assistance, real-time eligibility, and automated prior auth streamline revenue cycle.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section" id="contact" aria-labelledby="cta-title">
+            <div class="container cta-inner">
+                <span class="section-badge">Ready to get started?</span>
+                <h2 id="cta-title">Experience the EMR clinicians actually love</h2>
+                <p>Join 500+ healthcare facilities. Start your 14-day free trial—full access, no credit card, cancel anytime.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+                    <a class="btn btn-primary btn-lg" href="./login.html">Start Free Trial</a>
+                    <a class="btn btn-secondary btn-lg" href="./appointment.html">Schedule Live Demo</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="nav-brand" href="./index.html" aria-label="Carepulse Technologies home">
+                        <img src="./logo-transparent.png" alt="Carepulse Technologies logo" width="38" height="38">
+                        <span>Carepulse Technologies</span>
+                    </a>
+                       <p>Carepulse Technologies</p>
+                    <p>Sri Eshwar College of Engineering-Campus, Kondampatti, Kinathukadavu, Coimbatore, Taminadu - 641 202</p>
+                    <p>Email: <a href="mailto:admin.carepulse@gmail.com ">admin.carepulse@gmail.com</a></p>
+                    <p>Phone: <a href="tel:+919700217247">+91 97002 17247</a></p>
+                </div>
+                <nav class="footer-column" aria-label="Product">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="./index.html#features">Features</a></li>
+                        <li><a href="./index.html#platform">Platform</a></li>
+                        <li><a href="./pricing.html">Pricing</a></li>
+                        <li><a href="./appointment.html">Demo</a></li>
+                        <li><a href="./login.html">Sign In</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-column" aria-label="Company">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#contact">About Us</a></li>
+                        <li><a href="#contact">Careers</a></li>
+                        <li><a href="#contact">Press</a></li>
+                        <li><a href="#contact">Blog</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer-column" aria-label="Legal">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#contact">Privacy Policy</a></li>
+                        <li><a href="#contact">Terms of Service</a></li>
+                        <li><a href="#contact">Security</a></li>
+                        <li><a href="#contact">Compliance</a></li>
+                        <li><a href="#contact">Cookies</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Carepulse Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                const isOpen = navMenu.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', isOpen);
+            });
+
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
+                    navMenu.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const navHeight = document.querySelector('.nav').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
